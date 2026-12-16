@@ -28,3 +28,19 @@ func lowerCount(cards: [Int], current: Int) -> Int {
     }
     return count
 }
+
+// The name to show on a card: A for 1, J for 11, Q for 12, K for 13.
+// Every other card shows its number.
+func cardName(value: Int) -> String {
+    if value == 1 {
+        return "A"
+    } else if value == 11 {
+        return "J"
+    } else if value == 12 {
+        return "Q"
+    } else if value == 13 {
+        return "K"
+    } else {
+        return "\(value)"
+    }
+}

@@ -75,7 +75,7 @@ struct HigherOrLowerView: View {
                 Spacer()
 
                 // The card showing now.
-                Text("\(game.currentCard)")
+                Text ("\(game.currentCard)")
                     .font(.system(size: 80))
                     .foregroundStyle(Color.red)
                     .frame(width: 120, height: 180)
@@ -131,9 +131,9 @@ struct HigherOrLowerView: View {
         let nextCard: Int = game.cards[game.position + 1]
         if nextCard > game.currentCard {
             game.score += 1
-            game.message = "Right! The next card is \(nextCard)."
+            game.message = "Right! The next card is \(cardName(value: nextCard))."
         } else {
-            game.message = "Wrong. The next card is \(nextCard)."
+            game.message = "Wrong. The next card is \(cardName(value: nextCard))."
         }
         game.position += 1
         if !game.hasNextCard {
@@ -146,9 +146,9 @@ struct HigherOrLowerView: View {
         let nextCard: Int = game.cards[game.position + 1]
         if nextCard < game.currentCard {
             game.score += 1
-            game.message = "Right! The next card is \(nextCard)."
+            game.message = "Right! The next card is \(cardName(value: nextCard))."
         } else {
-            game.message = "Wrong. The next card is \(nextCard)."
+            game.message = "Wrong. The next card is \(cardName(value: nextCard))"
         }
         game.position += 1
         if !game.hasNextCard {
