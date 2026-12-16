@@ -81,6 +81,8 @@ struct HigherOrLowerView: View {
                     .frame(width: 120, height: 180)
                     .background(Color.white)
                     .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .shadow(radius: 8)
+                    .bold()
 
                 // A message for the player.
                 Text(game.message)
