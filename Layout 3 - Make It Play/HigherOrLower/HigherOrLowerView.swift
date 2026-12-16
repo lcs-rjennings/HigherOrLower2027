@@ -49,61 +49,75 @@ struct HigherOrLowerView: View {
     
     // This defines the user interface
     var body: some View {
-        VStack(spacing: 20) {
+        
+        ZStack {
+            
+            // First layer
+            LinearGradient(
+                colors: [.orange, .purple],
+                startPoint: .bottomLeading,
+                endPoint: .topTrailing
+            )
+            
+            // Second layer
+            
+            VStack(spacing: 20) {
 
-            // The title and the score, pushed apart.
-            HStack {
-                Text("Higher or Lower")
-                    .font(.title2)
+                // The title and the score, pushed apart.
+                HStack {
+                    Text("Higher or Lower")
+                        .font(.title2)
+                    Spacer()
+                    Text("Score: \(game.score)")
+                        .font(.title2)
+                }
+
                 Spacer()
-                Text("Score: \(game.score)")
-                    .font(.title2)
-            }
 
-            Spacer()
+                // The card showing now.
+                Text("\(game.currentCard)")
+                    .font(.system(size: 80))
+                    .foregroundStyle(Color.black)
+                    .frame(width: 120, height: 180)
+                    .background(Color.white)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
 
-            // The card showing now.
-            Text("\(game.currentCard)")
-                .font(.system(size: 80))
-                .foregroundStyle(Color.black)
-                .frame(width: 120, height: 180)
-                .background(Color.white)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                // A message for the player.
+                Text(game.message)
+                
+                // A hint for the number of higher cards
+                Text(higherHint)
+                
+                // A hint for the number of lower cards
+                Text(lowerHint)
 
-            // A message for the player.
-            Text(game.message)
-            
-            // A hint for the number of higher cards
-            Text(higherHint)
-            
-            // A hint for the number of lower cards
-            Text(lowerHint)
+                Spacer()
 
-            Spacer()
+                // The two guesses, side by side.
+                // Each button is off when there is no next card.
+                HStack {
+                    Button("Higher") {
+                        guessHigher()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!game.hasNextCard)
 
-            // The two guesses, side by side.
-            // Each button is off when there is no next card.
-            HStack {
-                Button("Higher") {
-                    guessHigher()
+                    Button("Lower") {
+                        guessLower()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!game.hasNextCard)
                 }
-                .buttonStyle(.borderedProminent)
-                .disabled(!game.hasNextCard)
-
-                Button("Lower") {
-                    guessLower()
+                
+                // Starts again with one of the three decks.
+                Button("New Game") {
+                    startNewGame()
                 }
-                .buttonStyle(.borderedProminent)
-                .disabled(!game.hasNextCard)
-            }
-            
-            // Starts again with one of the three decks.
-            Button("New Game") {
-                startNewGame()
-            }
 
+            }
+            .padding()
+            
         }
-        .padding()
         .frame(width: 420, height: 480)
 
     }
