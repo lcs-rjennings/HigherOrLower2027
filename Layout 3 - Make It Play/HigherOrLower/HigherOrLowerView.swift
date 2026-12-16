@@ -31,6 +31,16 @@ struct HigherOrLowerView: View {
         return "Higher cards in this deck: \(higher)"
     }
     
+    // A hint: how many cards in the deck are lower than the current card
+    var lowerHint: String {
+        let lower: Int = lowerCount(
+            cards: game.cards,
+            current: game.currentCard
+        )
+        
+        return "Lower cards in this deck: \(lower)"
+    }
+    
     
     // This defines the user interface
     var body: some View {
@@ -58,8 +68,11 @@ struct HigherOrLowerView: View {
             // A message for the player.
             Text(game.message)
             
-            // A hint
+            // A hint for the number of higher cards
             Text(higherHint)
+            
+            // A hint for the number of lower cards
+            Text(lowerHint)
 
             Spacer()
 
